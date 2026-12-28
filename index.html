@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js-anim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DESTINO — Vingadores: Doutor Destino (site de fã)</title>
+  <meta name="description" content="Tudo sobre Vingadores: Doutor Destino — estreia, times, o vilão e o que assistir antes. Projeto de fã.">
+  <meta name="theme-color" content="#050706">
+
+  <!-- Fontes (jsDelivr / Fontsource) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/900.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5/400.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="ld" aria-hidden="true">
+  <div class="ld-strips"></div>
+  <div class="ld-word"><span>D</span><span>E</span><span>S</span><span>T</span><span>I</span><span>N</span><span>O</span></div>
+  <div class="ld-bar"><i></i></div>
+</div>
+
+<!-- ============ HUD FIXO ============ -->
+<header class="hud">
+  <a class="logo rv" href="#topo" aria-label="Início">
+    <i></i><i></i><i></i>
+  </a>
+  <nav class="nav rv" aria-label="Seções">
+    <a href="#filme">Filme</a>
+    <a href="#times">Times</a>
+    <a href="#vilao">O vilão</a>
+    <a href="#maratona">Maratona</a>
+    <a href="#numeros">Números</a>
+  </nav>
+  <span class="fan-tag rv">projeto de fã</span>
+</header>
+
+<main>
+
+<!-- ============ HERO / MÁSCARA ============ -->
+<section id="topo" class="hero" aria-label="Doutor Destino — passe o mouse para revelar o rosto">
+  <div class="hero-bg" data-depth="6"></div>
+  <div class="hero-smoke" data-depth="12"></div>
+  <div class="hero-grid" data-depth="10"></div>
+
+  <h1 class="wm" data-depth="16" aria-label="Destino">
+    <span class="wm-band">DESTINO</span>
+  </h1>
+
+  <svg class="hero-deco" data-depth="20" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+      <circle cx="720" cy="450" r="330" opacity=".18"/>
+      <circle cx="720" cy="450" r="352" opacity=".08" stroke-dasharray="2 10"/>
+    </g>
+    <g class="xh" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".75">
+      <g transform="translate(250 640)"><circle r="7"/><path d="M-13 0H13M0-13V13"/></g>
+      <g transform="translate(1190 260)"><circle r="7"/><path d="M-13 0H13M0-13V13"/></g>
+      <g transform="translate(260 120)"><circle r="7"/><path d="M-13 0H13M0-13V13"/></g>
+    </g>
+  </svg>
+
+  <div class="model" id="model">
+    <img id="modelImg" alt="Doutor Destino com máscara e capuz" draggable="false">
+    <canvas id="modelGl" aria-hidden="true"></canvas>
+    <!-- etiquetas presas à figura (posições em % da imagem) -->
+    <div class="model-hud rv" data-depth="8" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M31.5 21.5 H38 L45.5 25.5" />
+        <path d="M22.5 41.5 H26 L30.5 43.5" />
+      </svg>
+      <div class="tag" style="left:15.5%;top:20%"><span>REF 01 / MÁSCARA DE FERRO</span></div>
+      <div class="tag" style="left:9%;top:40%"><span>REF 02 / ARMADURA</span></div>
+    </div>
+  </div>
+
+  <aside class="card rv" data-depth="7">
+    <p class="eyebrow">Vingadores: Doutor Destino · nos cinemas</p>
+    <p class="headline">Por trás da máscara,<br>um rosto que você conhece.</p>
+    <div class="cd" id="countdown" aria-live="polite">
+      <div><b data-cd="d">00</b><span>dias</span></div>
+      <div><b data-cd="h">00</b><span>horas</span></div>
+      <div><b data-cd="m">00</b><span>min</span></div>
+      <div><b data-cd="s">00</b><span>seg</span></div>
+    </div>
+    <p class="cd-label" id="cdLabel">Estreia no Brasil · 17.12.2026</p>
+  </aside>
+
+  <div class="hint rv" data-depth="7">
+    <span>Passe o mouse para revelar</span>
+    <span>Role ↓</span>
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+</section>
+
+<!-- ============ TRANSIÇÃO: FUMAÇA ============ -->
+<div class="smoke-gate" id="smokeGate" aria-hidden="true">
+  <canvas></canvas>
+  <p class="smoke-whisper">ninguém vê o rosto de Destino<br>e esquece</p>
+</div>
+
+<!-- ============ SEQUÊNCIA NO SCROLL ============ -->
+<section class="seq" id="seq" aria-label="Algo está vindo">
+  <div class="seq-sticky">
+    <canvas id="seqCanvas"></canvas>
+    <div class="seq-vignette"></div>
+    <p class="seq-cap" data-from="0.04" data-to="0.30">Algo está vindo.</p>
+    <p class="seq-cap" data-from="0.34" data-to="0.62">Ele não quer salvar o multiverso.<br><em>Quer governá-lo.</em></p>
+    <p class="seq-cap big" data-from="0.68" data-to="0.98">Três universos.<br>Um só destino.</p>
+    <div class="seq-progress"><i id="seqBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ O FILME ============ -->
+<section class="sec filme" id="filme">
+  <div class="wrap">
+    <p class="kicker reveal">01 — O filme</p>
+    <div class="filme-grid">
+      <h2 class="h2 reveal">Três universos em rota de colisão.</h2>
+      <div class="filme-txt reveal">
+        <p>Sete anos depois de <em>Ultimato</em>, os Vingadores voltam aos cinemas no primeiro passo do fim da Saga do Multiverso. A sinopse oficial fala em heróis de três universos diferentes que acabam se chocando e precisam encarar uma ameaça como nenhuma outra.</p>
+        <p>Vingadores, Novos Vingadores, Wakandanos, Quarteto Fantástico e X-Men vão ter que deixar a desconfiança de lado. Do outro lado está o Doutor Destino, que domina ao mesmo tempo a ciência mais avançada e a magia, e é apontado como o estopim de uma crise que se espalha pelo multiverso inteiro.</p>
+        <p>E o detalhe que fez a internet parar: quem veste a armadura é <strong>Robert Downey Jr.</strong>, o eterno Tony Stark, agora do lado oposto.</p>
+      </div>
+    </div>
+
+    <dl class="ficha reveal">
+      <div><dt>Título original</dt><dd>Avengers: Doomsday</dd></div>
+      <div><dt>Direção</dt><dd>Anthony e Joe Russo</dd></div>
+      <div><dt>Roteiro</dt><dd>Stephen McFeely e Michael Waldron</dd></div>
+      <div><dt>Duração</dt><dd>cerca de 2h45</dd></div>
+      <div><dt>Estreia no Brasil</dt><dd>17 de dezembro de 2026*</dd></div>
+      <div><dt>Estreia nos EUA</dt><dd>18 de dezembro de 2026</dd></div>
+      <div><dt>Próximo capítulo</dt><dd>Vingadores: Guerras Secretas — dez/2027</dd></div>
+    </dl>
+    <p class="nota reveal">* Algumas redes de cinema programaram sessões antecipadas no dia 16.</p>
+  </div>
+</section>
+
+<!-- ============ OS TIMES ============ -->
+<section class="sec times" id="times">
+  <div class="wrap">
+    <p class="kicker reveal">02 — Os times</p>
+    <h2 class="h2 reveal">Cinco equipes. Nenhuma confia na outra.</h2>
+
+    <div class="team-grid" id="teamGrid"><!-- gerado pelo js/main.js a partir de js/config.js --></div>
+  </div>
+</section>
+
+<!-- ============ O VILÃO ============ -->
+<section class="sec vilao" id="vilao">
+  <div class="wrap vilao-grid">
+    <div class="vilao-txt">
+      <p class="kicker reveal">03 — O vilão</p>
+      <h2 class="h2 reveal">Victor von Doom.</h2>
+      <p class="reveal">Criado por Stan Lee e Jack Kirby, ele apareceu pela primeira vez em <em>Fantastic Four #5</em>, em 1962, e virou o maior inimigo do Quarteto Fantástico. Gênio científico, feiticeiro e monarca absoluto da Latvéria, o pequeno país que governa com mão de ferro.</p>
+      <p class="reveal">Segundo a própria Marvel, a armadura e a máscara de ferro vieram depois que um experimento deu errado e explodiu no rosto de Victor, deixando cicatrizes. A partir daí, ele nunca mais mostrou o rosto.</p>
+      <p class="reveal">No cinema, a revelação veio na Comic-Con de San Diego de 2024: Robert Downey Jr. tirou a máscara no palco. Depois de um vislumbre de perfil em <em>Quarteto Fantástico: Primeiros Passos</em>, os trailers mostraram Destino parando o machado do Thor com uma só mão.</p>
+      <blockquote class="reveal">“Victor era sempre o cara mais inteligente da sala.”<cite>— Sue Storm, no trailer</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARATONA ============ -->
+<section class="sec maratona" id="maratona">
+  <div class="wrap">
+    <p class="kicker reveal">04 — Maratona</p>
+    <h2 class="h2 reveal">15 produções para ver antes.</h2>
+    <p class="sub reveal">A lista divulgada pelo Disney+, na ordem recomendada. Arraste para o lado →</p>
+  </div>
+  <ol class="trilha" id="trilha"><!-- gerado pelo js/main.js --></ol>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="sec numeros" id="numeros">
+  <div class="wrap">
+    <p class="kicker reveal">05 — Números</p>
+    <h2 class="h2 reveal">O tamanho do evento.</h2>
+    <div class="num-grid">
+      <div class="num reveal"><b data-count="16.5" data-dec="1" data-pre="US$ " data-suf=" mi">0</b><span>arrecadados em pré-venda no primeiro dia, nos EUA</span></div>
+      <div class="num reveal"><b data-count="27">0</b><span>nomes revelados na live de anúncio do elenco, em março de 2025</span></div>
+      <div class="num reveal"><b data-count="165" data-suf=" min">0</b><span>de duração, entre os filmes mais longos do MCU</span></div>
+      <div class="num reveal"><b data-count="3" data-suf=" semanas">0</b><span>sem salas IMAX no lançamento, que ficaram com <em>Duna: Parte 3</em></span></div>
+      <div class="num reveal"><b data-count="7" data-suf=" anos">0</b><span>desde o último filme dos Vingadores, <em>Ultimato</em> (2019)</span></div>
+      <div class="num reveal"><b data-count="2.7" data-dec="1" data-pre="US$ " data-suf=" bi">0</b><span>foi a bilheteria mundial de <em>Ultimato</em>. A régua está alta.</span></div>
+    </div>
+    <a class="btn reveal" href="https://www.ingresso.com/" target="_blank" rel="noopener">Ver sessões perto de você</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">DESTINO</p>
+      <p class="foot-legal">Projeto de fã, sem vínculo com Marvel Studios ou Disney. Personagens, nomes e imagens pertencem aos seus respectivos donos. Informações reunidas de notícias publicadas por Omelete, Canaltech, Rolling Stone Brasil, Ingresso.com e outros veículos.</p>
+    </div>
+    <div class="foot-cta">
+      <p>Site criado por <strong id="autorNome">Nathan Almeida</strong></p>
+      <a class="btn small" id="waBtn" href="#" target="_blank" rel="noopener">Quero um site assim</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts (sem build, sem módulos: funciona com Live Server) -->
+<script src="js/config.js"></script>
+<script src="js/unmask.js"></script>
+<script src="js/sequence.js"></script>
+<script src="js/smoke.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
